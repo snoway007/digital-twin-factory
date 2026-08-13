@@ -96,7 +96,12 @@ provide('events', { startInspect, stopInspect, startWarming, stopWarming })
         height: 100%;
         pointer-events: none;
         content: '';
-        background-image: radial-gradient(circle, transparent 30%, #000 60%);
+        background-image: radial-gradient(
+          ellipse at center,
+          transparent 48%,
+          rgba(0, 8, 20, 12%) 72%,
+          rgba(0, 5, 15, 42%) 100%
+        );
       }
     }
   }

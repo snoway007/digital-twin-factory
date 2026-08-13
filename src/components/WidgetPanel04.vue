@@ -1,5 +1,5 @@
 <template>
-  <LayoutPanel title="设备规模">
+  <LayoutPanel title="产线设备概览">
     <div class="weather-monitor">
       <div
         v-for="(item, index) in source"
@@ -21,57 +21,57 @@ import LayoutPanel from './LayoutPanel.vue'
 const source = [
   {
     icon: 'fa-solid fa-temperature-three-quarters',
-    label: '玻璃探测器',
-    value: '23',
-    unit: '个',
+    label: '封装产线',
+    value: '4',
+    unit: '条',
   },
   {
     icon: 'fa-solid fa-shower',
-    label: '风机房',
-    value: '23',
-    unit: '个',
+    label: '测试产线',
+    value: '3',
+    unit: '条',
   },
   {
     icon: 'fa-solid fa-fan',
-    label: '接地变110V',
-    value: '23',
-    unit: '个',
+    label: '植球机',
+    value: '18',
+    unit: '台',
   },
   {
     icon: 'fa-solid fa-signs-post',
-    label: '巡更锚点',
-    value: '11',
-    unit: '个',
+    label: '倒扣机',
+    value: '24',
+    unit: '台',
   },
   {
     icon: 'fa-solid fa-wind',
-    label: '高压探测器',
-    value: '63',
-    unit: '个',
+    label: '打标机',
+    value: '12',
+    unit: '台',
   },
   {
     icon: 'fa-solid fa-cloud-rain',
-    label: '红外探测器',
-    value: '23',
-    unit: '个',
+    label: '等离子清洗机',
+    value: '8',
+    unit: '台',
   },
   {
     icon: 'fa-solid fa-whiskey-glass',
-    label: '开关柜35KV',
-    value: '12',
-    unit: '个',
+    label: '测试机',
+    value: '16',
+    unit: '台',
   },
   {
     icon: 'fa-solid fa-water',
-    label: '烟感探测器',
-    value: '12',
-    unit: '个',
+    label: '分选机',
+    value: '16',
+    unit: '台',
   },
   {
     icon: 'fa-solid fa-fill-drip',
-    label: '水浸探测室',
-    value: '13.2',
-    unit: '个',
+    label: '辅助设备',
+    value: '32',
+    unit: '台',
   },
 ]
 </script>

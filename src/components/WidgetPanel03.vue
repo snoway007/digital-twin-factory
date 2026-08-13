@@ -1,5 +1,5 @@
 <template>
-  <LayoutPanel title="系统损耗监测">
+  <LayoutPanel title="封装测试良率趋势">
     <div class="container" ref="container"></div>
   </LayoutPanel>
 </template>
@@ -49,8 +49,11 @@ const generateOptions = () => ({
   },
   yAxis: {
     type: 'value',
+    min: 90,
+    max: 100,
     axisLabel: {
       color: '#fff',
+      formatter: '{value}%',
     },
     splitLine: {
       lineStyle: {
@@ -63,8 +66,23 @@ const generateOptions = () => ({
     {
       smooth: true,
       showSymbol: false,
-      data: Array.from({ length: 30 }).map(() => Math.random() * 90 + 10),
-      type: 'bar',
+      name: '综合良率',
+      data: [
+        96.2, 96.5, 96.1, 96.8, 97.0, 96.7, 97.2, 97.4, 97.1, 97.6,
+        97.3, 97.8, 98.0, 97.7, 98.2, 98.1, 98.4, 98.0, 98.3, 98.5,
+        98.2, 98.6, 98.4, 98.7, 98.5, 98.8, 98.6, 98.9, 98.7, 99.0,
+      ],
+      type: 'line',
+      lineStyle: {
+        width: 2,
+        color: 'rgba(0, 254, 169, 1)',
+      },
+      areaStyle: {
+        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+          { offset: 0, color: 'rgba(0, 254, 169, 0.45)' },
+          { offset: 1, color: 'rgba(65, 138, 255, 0.05)' },
+        ]),
+      },
       itemStyle: {
         color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
           { offset: 0, color: 'rgba(0, 254, 169, 1)' },

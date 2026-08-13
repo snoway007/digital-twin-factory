@@ -1,10 +1,10 @@
-import { onMounted, ref, shallowRef, nextTick } from 'vue'
+import { onMounted, onUnmounted, ref, shallowRef, nextTick } from 'vue'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls'
 import { CSS2DRenderer } from 'three/examples/jsm/renderers/CSS2DRenderer'
 import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader'
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader'
 import { isFunction } from 'lodash'
-import TWEEN from 'three/examples/jsm/libs/tween.module.js'
+import * as TWEEN from '@tweenjs/tween.js'
 import * as THREE from 'three'
 // import * as _ from 'lodash'
 
@@ -19,16 +19,27 @@ export function useThree() {
   const mixers: any = []
   const clock = new THREE.Clock()
   const renderMixins = new Map()
+  let animationFrame = 0
+  const resize = () => {
+    if (!container.value || !camera.value || !renderer.value || !cssRenderer.value)
+      return
+    const { clientWidth, clientHeight } = container.value
+    const perspectiveCamera = camera.value as THREE.PerspectiveCamera
+    perspectiveCamera.aspect = clientWidth / clientHeight
+    perspectiveCamera.updateProjectionMatrix()
+    renderer.value.setSize(clientWidth, clientHeight)
+    cssRenderer.value.setSize(clientWidth, clientHeight)
+  }
   const animate = () => {
-    const delta = new THREE.Clock().getDelta()
+    const delta = clock.getDelta()
+    controls.value?.update()
     renderer.value!.render(scene.value!, camera.value!)
-    const mixerUpdateDelta = clock.getDelta()
-    mixers.forEach((mixer: any) => mixer.update(mixerUpdateDelta))
+    mixers.forEach((mixer: any) => mixer.update(delta))
     composers.forEach((composer) => composer.render(delta))
     renderMixins.forEach((mixin) => isFunction(mixin) && mixin())
     cssRenderer.value!.render(scene.value!, camera.value!)
     TWEEN.update()
-    requestAnimationFrame(() => animate())
+    animationFrame = requestAnimationFrame(() => animate())
   }
 
   const boostrap = () => {
@@ -39,16 +50,17 @@ export function useThree() {
     camera.value = new THREE.PerspectiveCamera(
       45,
       clientWidth / clientHeight,
-      1,
-      10000
+      0.1,
+      500
     )
-    camera.value.position.set(20, 15, 20)
+    camera.value.position.set(0, 58, 52)
     //Renderer
     renderer.value = new THREE.WebGLRenderer({ antialias: true, alpha: true })
     renderer.value.shadowMap.enabled = false
-    renderer.value.outputEncoding = THREE.sRGBEncoding
+    renderer.value.outputColorSpace = THREE.SRGBColorSpace
+    renderer.value.setPixelRatio(Math.min(window.devicePixelRatio, 2))
     renderer.value.setSize(clientWidth, clientHeight)
-    renderer.value.setClearAlpha(0.5)
+    renderer.value.setClearColor(0x020b18, 0.92)
     container.value!.appendChild(renderer.value.domElement)
     //CssRenderer
     cssRenderer.value = new CSS2DRenderer()
@@ -64,18 +76,18 @@ export function useThree() {
     controls.value.minPolarAngle = 0
     controls.value.enableDamping = true
     controls.value.dampingFactor = 0.1
-    controls.value.target.set(0, 5, 0)
+    controls.value.target.set(0, 2, 2)
     controls.value.maxPolarAngle = Math.PI / 2
     controls.value.minDistance = 10
-    controls.value.maxDistance = 100
+    controls.value.maxDistance = 180
     controls.value.update()
 
     //Lights
-    const ambientLight = new THREE.AmbientLight(0x999999, 10)
+    const ambientLight = new THREE.AmbientLight(0xb8d8ff, 2.2)
     scene.value.add(ambientLight)
 
-    const directionalLight = new THREE.DirectionalLight(0xffffff, 0.5) // 从正上方（不是位置）照射过来的平行光，0.7的强度
-    directionalLight.position.set(20, 20, 20)
+    const directionalLight = new THREE.DirectionalLight(0xffffff, 2.5)
+    directionalLight.position.set(40, 60, 30)
     directionalLight.position.multiplyScalar(1)
     directionalLight.castShadow = true
     directionalLight.shadow.mapSize = new THREE.Vector2(1024, 1024)
@@ -123,7 +135,16 @@ export function useThree() {
     nextTick(() => {
       boostrap()
       animate()
+      window.addEventListener('resize', resize)
     })
+  })
+
+  onUnmounted(() => {
+    window.removeEventListener('resize', resize)
+    cancelAnimationFrame(animationFrame)
+    controls.value?.dispose()
+    renderer.value?.dispose()
+    dracoLoader.dispose()
   })
 
   return {

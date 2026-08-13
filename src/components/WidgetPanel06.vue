@@ -1,11 +1,11 @@
 <template>
-  <LayoutPanel title="预警情况">
+  <LayoutPanel title="生产预警">
     <div class="wrap">
       <div class="item-list" ref="container">
         <div
           class="item"
           v-for="{ name, event, type, time } in list"
-          :style="{ background: generateTypeColor(type, '55') }"
+          :style="{ background: generateTypeColor(type, true) }"
         >
           <div
             class="item-circle"
@@ -22,152 +22,152 @@
 </template>
 <script setup lang="ts">
 import LayoutPanel from './LayoutPanel.vue'
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, onUnmounted } from 'vue'
 
 const list = ref<any[]>([
   {
-    name: '1#变压器传感器',
-    event: '失联',
+    name: 'BB-01 植球机',
+    event: '植球压力偏低',
     type: 1,
     time: '08:21',
   },
   {
-    name: '23#温湿度传感器',
-    event: '烟雾值',
+    name: 'FC-06 倒扣机',
+    event: '键合压力异常',
     type: 3,
     time: '08:32',
   },
   {
-    name: '9#红外被动探测器',
-    event: '失联',
+    name: 'LM-02 打标机',
+    event: '激光功率超限',
     type: 2,
     time: '09:44',
   },
   {
-    name: '2#风机房',
-    event: '检测到水流',
+    name: 'FT-03 测试机',
+    event: '连续低良率',
     type: 3,
     time: '12:53',
   },
   {
-    name: '18#巡更锚点',
-    event: '失联',
+    name: '洁净区 A',
+    event: '颗粒度超标',
     type: 3,
     time: '14:15',
   },
   {
-    name: '7#巡更锚点',
-    event: '失联',
+    name: 'FC-11 倒扣机',
+    event: '设备离线',
     type: 2,
     time: '14:45',
   },
   {
-    name: '26#红外被动探测器',
-    event: '检测到异常',
+    name: 'PC-02 等离子清洗机',
+    event: '腔体真空异常',
     type: 2,
     time: '14:59',
   },
   {
-    name: '3#风机房',
-    event: '风机卡住',
+    name: 'ST-01 分选机',
+    event: '分选通道卡料',
     type: 1,
     time: '16:42',
   },
   {
-    name: '6#变压器传感器',
-    event: '失联',
+    name: '仓储区 WIP',
+    event: '等待时间超限',
     type: 2,
     time: '17:43',
   },
   {
-    name: '1#变压器传感器',
-    event: '失联',
+    name: 'BB-03 植球机',
+    event: '植球偏移超差',
     type: 1,
     time: '08:21',
   },
   {
-    name: '23#温湿度传感器',
-    event: '烟雾值',
+    name: 'FT-05 测试机',
+    event: '接触良率下降',
     type: 3,
     time: '08:32',
   },
   {
-    name: '9#红外被动探测器',
-    event: '失联',
+    name: '空压站',
+    event: '供气压力波动',
     type: 2,
     time: '09:44',
   },
   {
-    name: '2#风机房',
-    event: '检测到水流',
+    name: 'LM-04 打标机',
+    event: '打标字符缺失',
     type: 3,
     time: '12:53',
   },
   {
-    name: '18#巡更锚点',
-    event: '失联',
+    name: '洁净区 B',
+    event: '温湿度超限',
     type: 3,
     time: '14:15',
   },
   {
-    name: '7#巡更锚点',
-    event: '失联',
+    name: 'FC-08 倒扣机',
+    event: '芯片对位偏差',
     type: 2,
     time: '14:45',
   },
   {
-    name: '26#红外被动探测器',
-    event: '检测到异常',
+    name: 'FT-07 测试机',
+    event: '测试超时',
     type: 2,
     time: '14:59',
   },
   {
-    name: '7#巡更锚点',
-    event: '失联',
+    name: 'BB-06 植球机',
+    event: '焊球供料不足',
     type: 2,
-    time: '14:45',
+    time: '15:12',
   },
   {
-    name: '26#红外被动探测器',
-    event: '检测到异常',
+    name: 'PC-04 等离子清洗机',
+    event: '射频功率异常',
     type: 2,
-    time: '14:59',
+    time: '15:26',
   },
   {
-    name: '7#巡更锚点',
-    event: '失联',
+    name: 'ST-03 分选机',
+    event: '分档数据异常',
     type: 2,
-    time: '14:45',
+    time: '15:48',
   },
   {
-    name: '26#红外被动探测器',
-    event: '检测到异常',
+    name: '氮气供应站',
+    event: '流量低于阈值',
     type: 2,
-    time: '14:59',
+    time: '16:03',
   },
   {
-    name: '7#巡更锚点',
-    event: '失联',
+    name: 'WIP 暂存区',
+    event: '批次积压',
     type: 2,
-    time: '14:45',
+    time: '16:25',
   },
   {
-    name: '26#红外被动探测器',
-    event: '检测到异常',
+    name: 'FT-09 测试机',
+    event: '探针卡寿命预警',
     type: 2,
-    time: '14:59',
+    time: '16:47',
   },
   {
-    name: '7#巡更锚点',
-    event: '失联',
+    name: 'LM-06 打标机',
+    event: '激光器温度偏高',
     type: 2,
-    time: '14:45',
+    time: '17:02',
   },
   {
-    name: '26#红外被动探测器',
-    event: '检测到异常',
+    name: '成品库',
+    event: '待检批次超时',
     type: 2,
-    time: '14:59',
+    time: '17:28',
   },
 ])
 
@@ -187,16 +187,25 @@ const generateTypeColor = (type: 1 | 2 | 3, gradual = false) => {
 }
 
 let timer: any
+let scrollTimer: number | undefined
 onMounted(() => {
   if (timer) window.clearInterval(timer)
   timer = setInterval(() => {
+    if (!container.value) return
     container.value.classList.add('scroll')
-    setTimeout(() => {
-      if (!timer) return void 0
+    scrollTimer = window.setTimeout(() => {
+      if (!timer || !container.value) return
       container.value.classList.remove('scroll')
       list.value.push(list.value.shift())
     }, 2000)
   }, 3000)
+})
+
+onUnmounted(() => {
+  window.clearInterval(timer)
+  window.clearTimeout(scrollTimer)
+  timer = undefined
+  scrollTimer = undefined
 })
 </script>
 

@@ -1,12 +1,11 @@
 <template>
-  <LayoutPanel title="主变电负荷电流变化">
+  <LayoutPanel title="产线设备综合效率">
     <div class="container" ref="container"></div>
   </LayoutPanel>
 </template>
 <script setup lang="ts">
 import LayoutPanel from './LayoutPanel.vue'
 import { nextTick, onMounted } from 'vue'
-import { sampleSize, range } from 'lodash'
 import useEcharts from '@/hooks/useEcharts'
 
 const { container, echarts, setOption } = useEcharts()
@@ -52,8 +51,11 @@ const generateOptions = (sources: any[][]) => {
     },
     yAxis: {
       type: 'value',
+      min: 70,
+      max: 100,
       axisLabel: {
         color: '#c8c8c8',
+        formatter: '{value}%',
       },
       splitLine: {
         lineStyle: {
@@ -64,15 +66,13 @@ const generateOptions = (sources: any[][]) => {
     },
     series: [
       {
-        name: '1#',
+        name: '生产一部',
         type: 'line',
         symbol: 'none',
         smooth: true,
         lineStyle: {
-          normal: {
-            width: 2,
-            color: 'rgba(0, 254, 169, 1)',
-          },
+          width: 2,
+          color: 'rgba(0, 254, 169, 1)',
         },
         itemStyle: {
           color: 'rgba(0, 254, 169, 0.5)',
@@ -81,15 +81,13 @@ const generateOptions = (sources: any[][]) => {
         data: sources[0],
       },
       {
-        name: '2#',
+        name: '生产二部',
         type: 'line',
         symbol: 'none',
         smooth: true,
         lineStyle: {
-          normal: {
-            width: 2,
-            color: 'rgba(87, 153, 214, 1)',
-          },
+          width: 2,
+          color: 'rgba(87, 153, 214, 1)',
         },
         itemStyle: {
           color: 'rgba(87, 153, 214, 0.5)',
@@ -98,15 +96,13 @@ const generateOptions = (sources: any[][]) => {
         data: sources[1],
       },
       {
-        name: '3#',
+        name: '生产三部',
         type: 'line',
         symbol: 'none',
         smooth: true,
         lineStyle: {
-          normal: {
-            width: 2,
-            color: 'rgba(241, 189, 73, 1)',
-          },
+          width: 2,
+          color: 'rgba(241, 189, 73, 1)',
         },
         itemStyle: {
           color: 'rgba(241, 189, 73, 0.5)',
@@ -121,9 +117,9 @@ const generateOptions = (sources: any[][]) => {
 onMounted(() => {
   nextTick(() => {
     const sources = [
-      sampleSize(range(1000, 200), 7),
-      sampleSize(range(1000, 200), 7),
-      sampleSize(range(1000, 200), 7),
+      [86.2, 87.5, 89.1, 88.4, 90.3, 91.2, 92.1],
+      [82.8, 84.1, 85.6, 87.2, 86.7, 88.9, 89.5],
+      [88.6, 89.3, 90.2, 91.5, 92.4, 91.8, 93.2],
     ]
     const options = generateOptions(sources)
     setOption(options)

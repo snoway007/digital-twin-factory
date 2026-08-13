@@ -1,15 +1,7 @@
 <template>
   <div class="layout-header">
     <div class="header-midden">
-      <div class="cn">电厂数字孪生服务平台</div>
-      <div class="en">Power plant digital twin service platform</div>
-    </div>
-    <div class="header-left">
-      <i class="fa-regular fa-envelope"></i>
-      <div
-        class="message"
-        content="【系统通知】感谢大家对我们项目的关注与支持!希望能为我们的项目点一个Star,您的支持对我们来说至关重要。"
-      ></div>
+      <div class="cn">封测制造中心数字孪生平台</div>
     </div>
     <div class="header-right">
       <span>12:00:00</span>
@@ -28,14 +20,6 @@
   background: linear-gradient(0deg, #b9cfff 0%, #fff 99%);
   background-clip: text;
   -webkit-text-fill-color: transparent;
-}
-@keyframes text-roll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-100%);
-  }
 }
 @keyframes light-go {
   from {
@@ -80,36 +64,8 @@
     font-family: DouYu;
     color: #fff;
     .cn {
-      font-size: 30px;
+      font-size: 40px;
       @include font-color;
-    }
-    .en {
-      position: relative;
-      font-size: 10px;
-      @include font-color;
-    }
-  }
-  .header-left {
-    position: absolute;
-    top: 20px;
-    left: 30px;
-    display: flex;
-    grid-gap: 6px;
-    align-items: center;
-    font-size: 18px;
-    color: #fff;
-    .message {
-      display: flex;
-      width: 400px;
-      overflow: hidden;
-      font-size: 16px;
-      &::after {
-        width: auto;
-        text-wrap: nowrap;
-        content: attr(content);
-        animation: text-roll 20s linear infinite;
-        @include font-color;
-      }
     }
   }
   .header-right {

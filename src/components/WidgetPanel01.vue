@@ -1,5 +1,5 @@
 <template>
-  <LayoutPanel title="故障对比">
+  <LayoutPanel title="设备停机对比">
     <div class="container" ref="container"></div>
   </LayoutPanel>
 </template>
@@ -46,12 +46,13 @@ const generateOptions = () => {
         color: '#fff',
         margin: 10,
       },
-      data: ['08月', '09月', '10月', '11月', '12月'],
+      data: ['01月', '02月', '03月', '04月', '05月'],
     },
     yAxis: {
       type: 'value',
       axisLabel: {
         color: '#fff',
+        formatter: '{value}h',
       },
       splitLine: {
         lineStyle: {
@@ -62,10 +63,10 @@ const generateOptions = () => {
     },
     series: [
       {
-        name: '2024年',
+        name: '计划停机',
         type: 'bar',
         emphasis: { focus: 'series' },
-        data: [320, 332, 301, 334, 390],
+        data: [42, 38, 45, 32, 35],
         barWidth: 20,
         barGap: '20%',
         itemStyle: {
@@ -76,10 +77,10 @@ const generateOptions = () => {
         },
       },
       {
-        name: '2025年',
+        name: '异常停机',
         type: 'bar',
         emphasis: { focus: 'series' },
-        data: [220, 182, 191, 234, 290],
+        data: [18, 12, 16, 9, 11],
         barWidth: 20,
         barGap: '20%',
         itemStyle: {
