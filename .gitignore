@@ -26,3 +26,6 @@ coverage
 
 *.tsbuildinfo
 stats.html
+
+# Claude Code (本地配置,不入库)
+.claude/settings.json
